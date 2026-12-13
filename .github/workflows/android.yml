@@ -21,7 +21,6 @@ jobs:
         cache: gradle
 
     - name: Build APK
-      working-directory: HVAC_Engineering_Tools_Android
       run: |
         chmod +x gradlew
         ./gradlew assembleDebug
