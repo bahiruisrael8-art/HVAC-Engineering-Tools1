@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}HVAC Engineering Tools{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">MECHANICAL ENGINEERING</p>
+  <h1>HVAC calculation workspace</h1>
+  <p>Simple browser-based tools for early-stage HVAC calculations.</p>
+</section>
+<div class="cards">
+  <a class="card" href="{{ url_for('airflow') }}"><h2>01 · Airflow calculator</h2><p>Estimate supply airflow from sensible cooling load and temperature difference.</p><b>Open calculator →</b></a>
+  <a class="card" href="{{ url_for('duct') }}"><h2>02 · Duct sizing</h2><p>Estimate duct cross-sectional area and equivalent square duct size.</p><b>Open calculator →</b></a>
+  <a class="card" href="{{ url_for('boq') }}"><h2>03 · Duct BOQ</h2><p>Estimate straight rectangular duct sheet surface area.</p><b>Open calculator →</b></a>
+</div>
+<div class="notice"><strong>Engineering note:</strong> Results are preliminary estimates. Confirm assumptions, pressure losses, applicable codes, and project specifications before using them for construction.</div>
+{% endblock %}

@@ -1,0 +1,1 @@
+Prepared Android Studio source project. APK compilation has not been performed because no Android SDK or Gradle installation was available in the preparation environment. Follow README.md to build with Android Studio or GitHub Actions.

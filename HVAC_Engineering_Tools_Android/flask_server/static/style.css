@@ -1,0 +1,13 @@
+:root{font-family:Arial,Helvetica,sans-serif;color:#172b3a;background:#f3f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:#12344a;color:white;padding:18px 0}
+.wrap{width:min(960px,92%);margin:auto}.brand{font-weight:700;color:white;text-decoration:none;font-size:18px}header span{float:right;color:#c8d8e2;font-size:13px;margin-top:4px}
+main{min-height:78vh;padding:34px 0}.hero{background:#e3edf3;padding:30px;border-radius:16px;margin-bottom:22px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;color:#28749b}
+h1{font-size:30px;margin:8px 0 12px}h2{font-size:19px}.hero p:last-child,.muted{color:#536977;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card,.panel,.result{background:white;border:1px solid #dce5ea;border-radius:13px;padding:22px}.card{color:inherit;text-decoration:none;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#5a9bbd}.card p{color:#5a6e7a;line-height:1.5;min-height:66px}.card b{color:#1676a5;font-size:14px}
+.notice{margin-top:22px;background:#fff8e7;border-left:4px solid #d6a53c;padding:16px;line-height:1.5;color:#5f512f;border-radius:6px}
+.back{display:inline-block;margin-bottom:16px;color:#1676a5;text-decoration:none}.panel{max-width:520px;display:grid;gap:16px;margin-top:20px}
+label{font-weight:600;font-size:14px;display:grid;gap:7px}input{padding:12px;border:1px solid #cbd7de;border-radius:7px;font-size:16px;width:100%}
+button{border:0;background:#126b96;color:white;padding:13px 16px;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}button:hover{background:#0d5579}
+.result{margin-top:20px;max-width:720px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.metrics div{background:#edf4f7;border-radius:9px;padding:15px}.metrics strong{display:block;font-size:24px;color:#135c7d}.metrics span{font-size:12px;color:#526875}
+.error{color:#a32626;background:#ffeded;padding:12px;border-radius:7px;max-width:520px}footer{color:#73838d;font-size:12px;padding:20px 0;border-top:1px solid #dce5ea}
+@media(max-width:560px){header span{display:none}h1{font-size:25px}.hero{padding:22px}}

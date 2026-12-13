@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Airflow calculator{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Home</a>
+<h1>Cooling load → airflow</h1>
+<p class="muted">Sensible heat estimate. Enter cooling load in kW and room-to-supply air temperature difference in °C or K.</p>
+<form method="post" class="panel">
+  <label>Cooling load (kW)<input type="number" name="load_kw" min="0.001" step="any" required value="{{ request.form.get('load_kw','') }}"></label>
+  <label>Temperature difference ΔT (°C)<input type="number" name="delta_t" min="0.1" step="any" required value="{{ request.form.get('delta_t','') }}"></label>
+  <button type="submit">Calculate airflow</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<section class="result"><h2>Estimated airflow</h2><div class="metrics"><div><strong>{{ result.cfm }}</strong><span>CFM</span></div><div><strong>{{ result.ls }}</strong><span>L/s</span></div><div><strong>{{ result.m3h }}</strong><span>m³/h</span></div></div></section>{% endif %}
+{% endblock %}

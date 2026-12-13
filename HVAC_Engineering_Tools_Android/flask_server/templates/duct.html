@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Duct sizing{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Home</a>
+<h1>Preliminary duct sizing</h1>
+<p class="muted">Uses airflow divided by target velocity. Output square dimension is an equivalent area only.</p>
+<form method="post" class="panel">
+  <label>Airflow (CFM)<input type="number" name="airflow_cfm" min="0.001" step="any" required value="{{ request.form.get('airflow_cfm','') }}"></label>
+  <label>Target velocity (FPM)<input type="number" name="velocity_fpm" min="0.1" step="any" required value="{{ request.form.get('velocity_fpm','') }}"></label>
+  <button type="submit">Calculate duct area</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<section class="result"><h2>Estimated duct section</h2><div class="metrics"><div><strong>{{ result.area }}</strong><span>m² area</span></div><div><strong>{{ result.side }}</strong><span>mm equivalent square side</span></div><div><strong>{{ result.velocity }}</strong><span>m/s velocity</span></div></div></section>{% endif %}
+{% endblock %}

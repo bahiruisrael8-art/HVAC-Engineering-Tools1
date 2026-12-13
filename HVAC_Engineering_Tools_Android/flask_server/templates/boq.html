@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Duct BOQ estimator{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Home</a>
+<h1>Straight duct sheet-area estimator</h1>
+<p class="muted">All dimensions are in millimetres, length in metres, and quantity in pieces.</p>
+<form method="post" class="panel">
+  <label>Duct width (mm)<input type="number" name="width" min="1" step="any" required value="{{ request.form.get('width','') }}"></label>
+  <label>Duct height (mm)<input type="number" name="height" min="1" step="any" required value="{{ request.form.get('height','') }}"></label>
+  <label>Length per piece (m)<input type="number" name="length" min="0.001" step="any" required value="{{ request.form.get('length','') }}"></label>
+  <label>Quantity (pieces)<input type="number" name="qty" min="1" step="1" required value="{{ request.form.get('qty','') }}"></label>
+  <button type="submit">Calculate sheet area</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<section class="result"><h2>Estimated quantity</h2><div class="metrics"><div><strong>{{ result.each }}</strong><span>m² per piece</span></div><div><strong>{{ result.total }}</strong><span>m² net total</span></div><div><strong>{{ result.with_waste }}</strong><span>m² incl. 10% allowance</span></div></div></section>{% endif %}
+{% endblock %}
